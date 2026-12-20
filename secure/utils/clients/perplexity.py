@@ -37,7 +37,13 @@ class PerplexityAIClient:
         base_url = base_url or os.getenv("PERPLEXITY_BASE_URL", "https://api.perplexity.ai")
         
         self.client = openai.OpenAI(
-            api_key=self.api_key, base_url=base_url
+            api_key=self.api_key,
+            base_url=base_url,
+            **(
+                {"default_headers": {"X-Pplx-Integration": "minions"}}
+                if "api.perplexity.ai" in (base_url or "").lower()
+                else {}
+            ),
         )
 
     def chat(self, messages: List[Dict[str, Any]], **kwargs) -> Tuple[List[str], Usage]:
